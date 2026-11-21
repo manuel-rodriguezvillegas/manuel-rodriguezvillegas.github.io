@@ -31,7 +31,7 @@ export const portfolioData: PortfolioData = {
             "company": "Audi AG",
             "location": "Ingolstadt, Germany",
             "date": "Jul – Nov 2026",
-            "description": "Most of my time at Audi goes into an internal AI coworker for requirements engineers: an agent with an Azure backend that understands a huge graph database connecting many engineering platforms, with more than 500,000 entries. It answers questions over all of it fast, reliably and with very few tokens, and it also classifies requirements and detects conflicts and duplicates between them, using API integrations, bi-encoder models and fine-tuning. I also work on 3D defect classification: deep learning models that read the geometry of car parts and classify them by defects and manufacturability. The hard part is learning from limited data with strong confounding, so that the models pick up real defects and not shortcuts in the data.",
+            "description": "Most of my time at Audi goes into an internal AI coworker for requirements engineers: an agent running on Azure that understands a huge graph database connecting many engineering platforms, with more than 500,000 entries. It answers questions over all of it fast, reliably and with very few tokens, and it also classifies requirements and detects conflicts and duplicates between them, using API integrations, bi-encoder models and fine-tuning. I also work on 3D defect classification: deep learning models that read the geometry of car parts and classify them by defects and manufacturability. The hard part is learning from limited data with strong confounding, so that the models pick up real defects and not shortcuts in the data.",
             "link": "https://www.audi.com/en.html",
             "logo": "assets/icons/experience/audi.png",
             "metrics": [
@@ -44,7 +44,7 @@ export const portfolioData: PortfolioData = {
             "company": "Azzulei Technologies",
             "location": "Madrid, Spain",
             "date": "Jun – Aug 2025",
-            "description": "Built a real time multi-object tracking system (YOLO) that automates camera control for live football broadcasts, replacing manual operation. Also prototyped an automated match commentary generator with open source LLMs and text-to-speech models.",
+            "description": "Built a real time tracking system with YOLO that follows the players and the ball and moves the camera on its own during live football broadcasts, so nobody has to operate it by hand. I also prototyped a generator of match commentary with open source LLMs and speech synthesis models.",
             "link": "https://azzulei.com/en/",
             "logo": "assets/icons/experience/azzulei.png"
         },
@@ -54,7 +54,7 @@ export const portfolioData: PortfolioData = {
             "company": "Imperial College London",
             "location": "Remote (London, UK)",
             "date": "Jun – Aug 2024",
-            "description": "Worked with an international team of PhD researchers during the UROP programme. Built PyTorch models using Neural ODEs and physics informed neural networks to model dynamical systems, including Lotka–Volterra, SIR and Lorenz, across different initial conditions.",
+            "description": "Worked with an international team of PhD researchers during the UROP programme. Built PyTorch models with Neural ODEs and physics informed neural networks to model dynamical systems such as Lotka–Volterra, SIR and Lorenz under different initial conditions.",
             "link": "https://www.imperial.ac.uk/urop/",
             "logo": "assets/icons/experience/imperial-square.png"
         },
@@ -64,7 +64,7 @@ export const portfolioData: PortfolioData = {
             "company": "Endesa",
             "location": "Madrid, Spain",
             "date": "Jun – Aug 2023",
-            "description": "Built regression and MLP models estimating daily Iberian ancillary services costs with >90% accuracy, used for energy market forecasting at one of Spain's largest utilities.",
+            "description": "Built regression and MLP models that estimate the daily cost of Iberian ancillary services with more than 90% accuracy, used to forecast the energy market at one of the largest utilities in Spain.",
             "link": "https://www.endesa.com/en",
             "logo": "assets/icons/experience/endesa-square.png"
         }
@@ -83,7 +83,7 @@ export const portfolioData: PortfolioData = {
         },
         {
             "id": "cornell-exchange",
-            "degree": "Exchange Student - Electrical & Computer Engineering",
+            "degree": "Exchange Student, Electrical & Computer Engineering",
             "institution": "Cornell University",
             "location": "Ithaca, NY, USA",
             "date": "Jan – May 2025",
@@ -113,21 +113,21 @@ export const portfolioData: PortfolioData = {
             "imageWebpSrcset": "assets/projects/drone_corridor.webp 960w",
             "imageWidth": 960,
             "imageHeight": 540,
-            "imageAlt": "The drone’s camera view of a gaussian splat corridor with columns ahead of the goal wall; an inset shows the 128×72 network input.",
+            "imageAlt": "The drone’s camera view of a gaussian splat corridor, with columns ahead of the goal wall and an inset showing the 128×72 network input.",
             "videos": [
                 {
                     "src": "assets/projects/drone_flight.mp4",
                     "poster": "assets/projects/drone_corridor.webp",
                     "width": 960,
                     "height": 540,
-                    "label": "The drone’s camera view across several flights, dodging four columns on the way to the goal wall while the colours and textures of the corridor change every episode; an inset shows the 128×72 network input."
+                    "label": "The drone’s camera view across several flights, dodging four columns on the way to the goal wall while the colours and textures of the corridor change every episode. An inset shows the 128×72 network input."
                 },
                 {
                     "src": "assets/projects/drone_map.mp4",
                     "poster": "assets/projects/drone_map.webp",
                     "width": 1600,
                     "height": 396,
-                    "label": "Top-down map of the same flights, drawing the drone’s path between the four columns, with its time and speed."
+                    "label": "Map of the same flights seen from above, drawing the path of the drone between the four columns, with its time and speed."
                 }
             ],
             "category": "Master’s thesis · Differentiable simulation",
@@ -139,24 +139,37 @@ export const portfolioData: PortfolioData = {
             ]
         },
         {
-            "title": "TopoSIGMA",
-            "tech": "ROS 2 · DINOv2 · Computer Vision · Robotics · Information Geometry",
-            "description": "A visual mapping system that builds a map from RGB images and wheel odometry, without additional training. DINOv2 descriptors help it discover places and recognise revisits, while loop closure, informed by caovariance, connects them into a compact, queryable graph. The TopoSIGMA paper is being prepared for submission.",
-            "link": "https://github.com/manuel-rodriguezvillegas/topo_sigma",
-            "image": "assets/projects/toposigma.png",
-            "imageWebp": "assets/projects/toposigma.webp",
-            "imageWebpSrcset": "assets/projects/toposigma_720.webp 720w, assets/projects/toposigma.webp 1569w",
-            "imageWidth": 1569,
-            "imageHeight": 1137,
-            "imageAlt": "Visual topological graph of an indoor route, with places grouped by room and loop closure edges highlighted.",
-            "category": "Robotics & visual mapping",
-            "summary": "Visual mapping from RGB images and wheel odometry, with place recognition and loop closure.",
-            "imageId": "toposigma"
+            "title": "S2PRO2",
+            "tech": "Python · PyTorch · DINOv3 · Spectral Graphs · Odometry Calibration · ROS 2",
+            "description": "S2PRO2 builds a map of places while the robot moves, using a single camera and the wheel odometry. The map is a graph: each node is a place, and the edges connect the places the robot has walked between. At every step the system has to answer two questions. Has the camera just entered a new place, and has the robot been here before? For the first one, a frozen DINOv3 model describes every frame, and a new node begins where the spectral connectivity of the recent frames drops. For the second one, the system computes the probability that an earlier node lies within 2 m of the robot. That probability comes from a model of the odometry, calibrated against reference trajectories, that removes the constant drift in the heading of each robot and keeps track of the error that remains. The images only change it when both nodes were seen from a similar direction. Nothing is trained for the task. On 62 test traversals that were never used during design, the system is right nine times out of ten when it closes a loop, and its small descriptor does as well as the AnyLoc backbones, which are about fifty times larger. The most interesting lesson is that the odometry model matters more than the descriptor: four of every five revisits happen in the opposite direction, where a forward camera simply cannot recognise the place. The paper is being prepared for submission to Robotics and Autonomous Systems.",
+            "link": "https://github.com/manuel-rodriguezvillegas/s2pro2",
+            "image": "assets/projects/freiburg_a.png",
+            "imageWebp": "assets/projects/freiburg_a.webp",
+            "imageWebpSrcset": "assets/projects/freiburg_a.webp 1280w",
+            "imageWidth": 1280,
+            "imageHeight": 720,
+            "imageAlt": "S2PRO2 mapping the COLD Freiburg A laboratory: the robot camera, the spectral connectivity of the recent frames and the map of places with its loop closures.",
+            "videos": [
+                {
+                    "src": "assets/projects/freiburg_a.mp4",
+                    "poster": "assets/projects/freiburg_a.webp",
+                    "width": 1280,
+                    "height": 720,
+                    "label": "S2PRO2 mapping a traversal of COLD Freiburg A at 18 times its real speed: the robot camera, the spectral connectivity that decides where each place begins, and the map growing as the loop closures are accepted."
+                }
+            ],
+            "category": "Research paper · Visual mapping",
+            "summary": "A robot builds a map of places from its camera and wheel odometry, and recognises when it returns to a place it has already seen.",
+            "imageId": "s2pro2",
+            "metrics": [
+                { "value": "0.90", "label": "precision closing loops on 62 unseen traversals" },
+                { "value": "50×", "label": "smaller descriptor than AnyLoc, just as accurate" }
+            ]
         },
         {
             "title": "Geometric GNNs for Molecular Property Prediction",
             "tech": "PyTorch Geometric · GIN · EGNN · QM9",
-            "description": "I benchmarked five graph neural network architectures on four QM9 properties, with matched parameter budgets and three random seeds per model. EGNN reduced average normalised test MAE by 49% over the baseline that only used topology. Noise augmentation preserved its clean data accuracy while substantially improving robustness to coordinate perturbations. Curvature analysis controlling for molecule size found only weak evidence of over-squashing.",
+            "description": "I compared five graph neural network architectures on four QM9 properties, giving every model the same parameter budget and three random seeds. EGNN, which also sees the 3D coordinates of the atoms, reduced the average normalised test error by 49% over a baseline that only sees which atoms are bonded. Training it with noise kept its accuracy on clean data and made it much more robust when the coordinates are perturbed. An analysis of curvature that controls for the size of the molecule found only weak evidence of oversquashing.",
             "link": "https://github.com/manuel-rodriguezvillegas/molecular_prediction",
             "image": "assets/projects/molecular_gnn.png",
             "imageWebp": "assets/projects/molecular_gnn.webp",
@@ -165,10 +178,10 @@ export const portfolioData: PortfolioData = {
             "imageHeight": 1805,
             "imageAlt": "Molecular graph illustrating messages exchanged between atoms and functional groups.",
             "category": "Geometric deep learning",
-            "summary": "Benchmarking five GNN architectures on QM9, with equivariant models nearly halving prediction error over a baseline that only uses topology.",
+            "summary": "Comparing five GNN architectures on QM9, where the equivariant models nearly halve the prediction error of a baseline that only uses the bonds.",
             "imageId": "molecular-gnn",
             "metrics": [
-                { "value": "−49%", "label": "test error vs. topology-only baseline" }
+                { "value": "−49%", "label": "test error against a baseline that only uses the bonds" }
             ],
             "imageCredit": {
                 "text": "Image: TUM DAML",
@@ -176,9 +189,9 @@ export const portfolioData: PortfolioData = {
             }
         },
         {
-            "title": "Resource-Efficient LLM Fine-Tuning",
+            "title": "Fine-Tuning an LLM on a Single GPU",
             "tech": "Mistral 7B · QLoRA · PEFT · NF4 · Hugging Face",
-            "description": "Fine-tuned Mistral-7B on a single 12 GB GPU using QLoRA and NF4 quantization for instruction following, training just 0.29% of its parameters. The project involved doing extensive research on models, datasets, PEFT techniques, and alignment options",
+            "description": "Fine-tuned Mistral 7B for instruction following on a single 12 GB GPU, with QLoRA and NF4 quantization, training only 0.29% of its parameters. Most of the work was research: choosing the model, the datasets, the PEFT technique and the way to align it.",
             "image": "assets/projects/llm_finetuning.jpg",
             "imageWebp": "assets/projects/llm_finetuning.webp",
             "imageWebpSrcset": "assets/projects/llm_finetuning_720.webp 720w, assets/projects/llm_finetuning.webp 1920w",
@@ -197,31 +210,31 @@ export const portfolioData: PortfolioData = {
             }
         },
         {
-            "title": "Multi-Object Tracking System",
+            "title": "Automated Football Camera",
             "tech": "YOLOv8 · Optical Flow · PyTorch · ONNX",
-            "description": "A real time multi-object tracking system for automated control of a football camera, combining YOLOv8 detection with optical flow and ONNX deployment. It also includes a prototype commentary of the match using open source LLMs and text-to-speech models. Developed at Azzulei Technologies.",
+            "description": "A real time tracking system that follows the players and the ball and controls a football camera on its own. It combines YOLOv8 detection with optical flow and runs with ONNX. It also includes a prototype that comments on the match with open source LLMs and speech synthesis models. I developed it at Azzulei Technologies.",
             "link": "https://github.com/manuel-rodriguezvillegas/ai_camera",
             "image": "assets/projects/azzulei.png",
             "imageWebp": "assets/projects/azzulei.webp",
             "imageWebpSrcset": "assets/projects/azzulei_720.webp 720w, assets/projects/azzulei.webp 1200w",
             "imageWidth": 1200,
             "imageHeight": 665,
-            "imageAlt": "Football broadcast frame with players detected and tracked by the automated camera system.",
+            "imageAlt": "Frame of a football broadcast with the players detected and tracked by the automated camera.",
             "category": "Computer vision",
-            "summary": "Real-time player tracking and automated camera control for live sports broadcasts.",
+            "summary": "Tracking the players in real time so that the camera of a live football broadcast moves on its own.",
             "imageId": "multi-object-tracking"
         },
         {
             "title": "Deep RL Car Agent",
             "tech": "PPO · PyTorch · Gymnasium · Stable-Baselines3",
-            "description": "Trained a driving agent to navigate 2D tracks using only RGB images. Built a Gymnasium simulator with continuous steering and throttle, trained a PPO policy across multiple tracks, and used saliency maps to see which parts of the road guided its decisions.",
+            "description": "Trained an agent to drive around 2D tracks using only RGB images. I built a Gymnasium simulator with continuous steering and throttle, trained a PPO policy across several tracks, and used saliency maps to see which parts of the road guided its decisions.",
             "link": "https://github.com/NatLey30/CarGameRL",
             "image": "assets/projects/car_game_rl.png",
             "imageWebp": "assets/projects/car_game_rl.webp",
             "imageWebpSrcset": "assets/projects/car_game_rl_720.webp 720w, assets/projects/car_game_rl.webp 1178w",
             "imageWidth": 1178,
             "imageHeight": 1148,
-            "imageAlt": "Saliency map showing which pixels influence the deep-RL driving policy on a curved track.",
+            "imageAlt": "Saliency map showing which pixels influence the driving policy on a curved track.",
             "category": "Reinforcement learning",
             "summary": "A driving agent trained with PPO to navigate 2D tracks using only RGB images.",
             "imageId": "deep-rl-car-agent"
@@ -236,7 +249,7 @@ export const portfolioData: PortfolioData = {
             "Probabilistic AI",
             "Robotics",
             "Deep Reinforcement Learning",
-            "Physics-Informed NNs"
+            "Physics Informed NNs"
         ],
         "Tools & Frameworks": [
             "Python",
@@ -300,7 +313,7 @@ export const portfolioData: PortfolioData = {
             "title": "Baccalaureate Academic Honours",
             "year": "2021",
             "location": "Madrid, Spain",
-            "description": "Second-highest GPA in the Community of Madrid.",
+            "description": "The second highest GPA in the Community of Madrid.",
             "icon": "assets/icons/awards/madrid.png",
             "link": null
         }
