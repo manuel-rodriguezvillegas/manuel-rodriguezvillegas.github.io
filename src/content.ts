@@ -139,8 +139,8 @@ export const portfolioData: PortfolioData = {
             ]
         },
         {
-            "title": "S2PRO2",
-            "tech": "Python · PyTorch · DINOv3 · Spectral Graphs · Odometry Calibration · ROS 2",
+            "title": "S2PRO2: Online Visual Topological Mapping with Spectral Segmentation and Probability of Proximity",
+            "tech": "Python · PyTorch · Computer Vision · Spectral Graphs · Odometry Calibration · ROS 2",
             "description": "S2PRO2 builds a map of places while the robot moves, using a single camera and the wheel odometry. The map is a graph: each node is a place, and the edges connect the places the robot has walked between. At every step the system has to answer two questions. Has the camera just entered a new place, and has the robot been here before? For the first one, a frozen DINOv3 model describes every frame, and a new node begins where the spectral connectivity of the recent frames drops. For the second one, the system computes the probability that an earlier node lies within 2 m of the robot. That probability comes from a model of the odometry, calibrated against reference trajectories, that removes the constant drift in the heading of each robot and keeps track of the error that remains. The images only change it when both nodes were seen from a similar direction. Nothing is trained for the task. On 62 test traversals that were never used during design, the system is right nine times out of ten when it closes a loop, and its small descriptor does as well as the AnyLoc backbones, which are about fifty times larger. The most interesting lesson is that the odometry model matters more than the descriptor: four of every five revisits happen in the opposite direction, where a forward camera simply cannot recognise the place. The paper is being prepared for submission to Robotics and Autonomous Systems.",
             "link": "https://github.com/manuel-rodriguezvillegas/s2pro2",
             "image": "assets/projects/freiburg_a.png",
