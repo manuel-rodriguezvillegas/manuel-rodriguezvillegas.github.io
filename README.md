@@ -21,6 +21,7 @@ The website uses ES modules, so preview it through a server rather than opening
 - `src/types.ts`: typed content models.
 - `src/main.ts`: rendering, navigation, timeline and interactions.
 - `src/theme.ts`: applies the theme before the first paint.
+- `src/lens.ts`: the feature maps shown when hovering the portrait.
 - `styles.css` and `index.html`: presentation and static content.
 
 Run `npm run check` to check types without generating files. `dist/` holds the

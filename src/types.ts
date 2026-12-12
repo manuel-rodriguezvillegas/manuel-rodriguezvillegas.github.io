@@ -11,7 +11,8 @@ interface CareerEntry {
     id: string;
     location: string;
     date: string;
-    description: string;
+    /** One entry per paragraph. */
+    description: string[];
     link: string;
     logo: string;
 }
@@ -39,7 +40,8 @@ export interface ProjectVideo {
 export interface Project {
     title: string;
     tech: string;
-    description: string;
+    /** One entry per paragraph. */
+    description: string[];
     summary: string;
     category: string;
     link?: string;

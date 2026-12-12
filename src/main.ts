@@ -1,4 +1,5 @@
 import { portfolioData, siteContent, timelineData } from './content.js';
+import { setupPortraitLens } from './lens.js';
 import type { Award, Education, Experience, Metric, Project, ResolvedTimelineEvent, TimelineDate, TimelineEvent } from './types.js';
 
 function getElement<T extends HTMLElement = HTMLElement>(selector: string): T {
@@ -18,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setupThemeToggle();
     setupTimelineInteraction();
     setupTimelineResize();
+    setupPortraitLens(getElement('.profile-pic'));
 });
 
 // ===================================
@@ -238,6 +240,11 @@ function formatMonthYear(ym: TimelineDate): string {
     return `${monthsEn[month - 1]} ${year}`;
 }
 
+function paragraphsHTML(paragraphs: string[], className?: string): string {
+    const attribute = className ? ` class="${className}"` : '';
+    return paragraphs.map(paragraph => `<p${attribute}>${paragraph}</p>`).join('');
+}
+
 function metricsHTML(metrics?: Metric[]): string {
     if (!metrics?.length) return '';
     const items = metrics
@@ -285,7 +292,7 @@ function createExperienceCard(exp: Experience): HTMLDivElement {
             </div>
             <div class="card-meta"><span class="card-date">${exp.date}</span><span class="card-location">${exp.location}</span></div>
         </div>
-        <p class="card-description">${exp.description}</p>
+        ${paragraphsHTML(exp.description, 'card-description')}
         ${metricsHTML(exp.metrics)}
         ${linkHTML}
     `;
@@ -337,7 +344,7 @@ function createEducationCard(edu: Education): HTMLDivElement {
             </div>
             <div class="card-meta"><span class="card-date">${edu.date}</span><span class="card-location">${edu.location}</span></div>
         </div>
-        <p class="card-description">${edu.description}</p>
+        ${paragraphsHTML(edu.description, 'card-description')}
         ${honorsHTML}
         ${linkHTML}
     `;
@@ -358,6 +365,14 @@ function renderProjects(): void {
         container.appendChild(card);
     });
     playVideosWhenVisible(container);
+    container.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const toggle = event.target.closest<HTMLButtonElement>('.work-toggle');
+        if (!toggle) return;
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        toggle.setAttribute('aria-expanded', String(open));
+        getElement(`#${toggle.getAttribute('aria-controls')}`).hidden = !open;
+    });
 }
 
 // Play project videos only while on screen, and never under reduced motion,
@@ -431,13 +446,11 @@ function createProjectCard(project: Project, index: number): HTMLElement {
             <p class="work-deck">${project.summary}</p>
             ${metricsHTML(project.metrics)}
             <div class="work-actions">
-                <details class="work-details">
-                    <summary>${labels.about}<span aria-hidden="true">+</span></summary>
-                    <div class="work-description"><p>${project.description}</p><p class="work-tech"><span class="sr-only">${labels.technologies}: </span>${project.tech}</p></div>
-                </details>
+                <button class="work-toggle" type="button" aria-expanded="false" aria-controls="${project.imageId}-description">${labels.about}<span aria-hidden="true">+</span></button>
                 ${linkHTML}
             </div>
         </div>
+        <div class="work-description" id="${project.imageId}-description" hidden>${paragraphsHTML(project.description)}<p class="work-tech"><span class="sr-only">${labels.technologies}: </span>${project.tech}</p></div>
     `;
     return card;
 }
@@ -471,8 +484,7 @@ const SKILL_ICONS = {
     "ros":         "ros",
     "git":         "git",
     "docker":      "docker",
-    "azure":       "azure",
-    "n8n":         "n8n"
+    "azure":       "azure"
 };
 
 const SKILL_ICON_PATH = 'assets/icons/tech';

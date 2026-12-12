@@ -4,7 +4,7 @@ import type { PortfolioData, TimelineEvent } from "./types.js";
 
 export const siteContent = {
     "journey": {
-        "subtitle": "What my academic and professional paths look like so far.",
+        "subtitle": "My studies and my work so far.",
         "academic": "Academic",
         "professional": "Professional",
         "exchange": "Exchange / Abroad",
@@ -31,12 +31,12 @@ export const portfolioData: PortfolioData = {
             "company": "Audi AG",
             "location": "Ingolstadt, Germany",
             "date": "Jul – Nov 2026",
-            "description": "Most of my time at Audi went into an internal AI coworker for requirements engineers: an agent running on Azure that understands a huge graph database connecting many engineering platforms, with more than 500,000 entries. It answers questions over all of it fast, reliably and with very few tokens, and it also classifies requirements and detects conflicts and duplicates between them, using API integrations, bi-encoder models and fine-tuning. I also worked on 3D defect classification: deep learning models that read the geometry of car parts and classify them by defects and manufacturability. The hard part was learning from limited data with strong confounding, so that the models pick up real defects and not shortcuts in the data.",
+            "description": [
+                "At Audi I worked on defect detection for 3D car parts. I trained deep learning models that take the geometry of a part and classify it by its defects and by how easy it is to manufacture. There was little labelled data and it was strongly confounded, so a large part of the work was making sure the models learn the real defects and not shortcuts in the data.",
+                "I also built an internal AI assistant for requirements engineers. It searches a database of more than 500,000 entries, classifies requirements and finds duplicates and conflicts between them, using embedding similarity, bi-encoder models and fine-tuning."
+            ],
             "link": "https://www.audi.com/en.html",
-            "logo": "assets/icons/experience/audi.png",
-            "metrics": [
-                { "value": "500k+", "label": "graph entries" }
-            ]
+            "logo": "assets/icons/experience/audi.png"
         },
         {
             "id": "azzulei",
@@ -44,7 +44,7 @@ export const portfolioData: PortfolioData = {
             "company": "Azzulei Technologies",
             "location": "Madrid, Spain",
             "date": "Jun – Aug 2025",
-            "description": "Built a real time tracking system with YOLO that follows the players and the ball and moves the camera on its own during live football broadcasts, so nobody has to operate it by hand. I also prototyped a generator of match commentary with open source LLMs and speech synthesis models.",
+            "description": ["Built a real time tracking system with YOLO that follows the players and the ball and moves the camera on its own during live football broadcasts, so nobody has to operate it by hand. I also prototyped a generator of match commentary with open source LLMs and speech synthesis models."],
             "link": "https://azzulei.com/en/",
             "logo": "assets/icons/experience/azzulei.png"
         },
@@ -54,7 +54,7 @@ export const portfolioData: PortfolioData = {
             "company": "Imperial College London",
             "location": "Remote (London, UK)",
             "date": "Jun – Aug 2024",
-            "description": "Worked with an international team of PhD researchers during the UROP programme. Built PyTorch models with Neural ODEs and physics informed neural networks to model dynamical systems such as Lotka–Volterra, SIR and Lorenz under different initial conditions.",
+            "description": ["Worked with an international team of PhD researchers during the UROP programme. Built PyTorch models with Neural ODEs and physics informed neural networks to model dynamical systems such as Lotka–Volterra, SIR and Lorenz under different initial conditions."],
             "link": "https://www.imperial.ac.uk/urop/",
             "logo": "assets/icons/experience/imperial-square.png"
         },
@@ -64,7 +64,7 @@ export const portfolioData: PortfolioData = {
             "company": "Endesa",
             "location": "Madrid, Spain",
             "date": "Jun – Aug 2023",
-            "description": "Built regression and MLP models that estimate the daily cost of Iberian ancillary services with more than 90% accuracy, used to forecast the energy market at one of the largest utilities in Spain.",
+            "description": ["Built regression and MLP models that estimate the daily cost of Iberian ancillary services with more than 90% accuracy, used to forecast the energy market at one of the largest utilities in Spain."],
             "link": "https://www.endesa.com/en",
             "logo": "assets/icons/experience/endesa-square.png"
         }
@@ -76,7 +76,7 @@ export const portfolioData: PortfolioData = {
             "institution": "Comillas Pontifical University, ETSI ICAI",
             "location": "Madrid, Spain",
             "date": "Sep 2025 – Dec 2026",
-            "description": "Class representative and member of the Academic Council. Coursework in generative models, probabilistic AI, MLOps, deep reinforcement learning, geometric deep learning and explainability. Won the 10th Smart Industry Hackathon.",
+            "description": ["Class representative and member of the Academic Council. Coursework in generative models, probabilistic AI, MLOps, deep reinforcement learning, geometric deep learning and explainability. Won the 10th Smart Industry Hackathon."],
             "honors": "Honors in Information Geometry.",
             "link": "https://www.comillas.edu/en/master-en-inteligencia-artificial-avanzada/",
             "logo": "assets/icons/education/comillas.png"
@@ -87,7 +87,7 @@ export const portfolioData: PortfolioData = {
             "institution": "Cornell University",
             "location": "Ithaca, NY, USA",
             "date": "Jan – May 2025",
-            "description": "Wrote for the Cornell Healthcare Review about AI in healthcare. Studied data science, engineering ethics and strategic technology management.",
+            "description": ["Wrote for the Cornell Healthcare Review about AI in healthcare. Studied data science, engineering ethics and strategic technology management."],
             "link": "https://www.engineering.cornell.edu/ece/",
             "logo": "assets/icons/education/cornell.png"
         },
@@ -97,7 +97,7 @@ export const portfolioData: PortfolioData = {
             "institution": "Comillas Pontifical University, ETSI ICAI",
             "location": "Madrid, Spain",
             "date": "2021 – 2025",
-            "description": "GPA: 8.75/10. Winner of UNIJES Social Tech Challenge for participating in the development of an autonomous wheelchair controlled with voice commands. Strong foundation in mathematics and artificial intelligence.",
+            "description": ["GPA: 8.75/10. Winner of UNIJES Social Tech Challenge for participating in the development of an autonomous wheelchair controlled with voice commands. Strong foundation in mathematics and artificial intelligence."],
             "honors": "Honors in Probability & Statistics, Dynamic Systems, Big Data Architectures, Differential Geometry, Cybersecurity, Advanced Mathematics, and Computer Vision II.",
             "link": "https://www.comillas.edu/en/degrees/bachelors-degree-in-engineering-mathematics-and-artificial-intelligence/",
             "logo": "assets/icons/education/comillas.png"
@@ -105,43 +105,54 @@ export const portfolioData: PortfolioData = {
     ],
     "projects": [
         {
-            "title": "Vision-Only Autonomous Drones with Differentiable Simulation",
+            "title": "Vision-Only Drones with Differentiable Simulation",
             "tech": "JAX · Crazyflow · Gaussian Splatting · SHAC · Flax · CNN + GRU",
-            "description": "My Master’s thesis asks whether a drone can learn to fly from its camera alone by backpropagating through the simulator itself. A model of our lab’s FPV quadrotor has to cross a 4 m wide corridor and avoid four randomly placed columns using only a 128×72 RGB image and its previous action: no IMU, no position. The corridor is built from gaussian splats, so every frame is differentiable with respect to the drone’s pose, while Crazyflow simulates the physics in JAX across hundreds of parallel worlds. Training uses SHAC: the reward’s gradient flows back through the physics and through the rendered pixels into a CNN + GRU policy, and a critic trained on privileged state covers the rest of the horizon. The central question is how much the gradient through the pixels helps, and how to keep it stable. In simulation, the policy already flies through unseen corridors at up to 5.5 m/s. Experiments on the real drone start in December 2026, and we are targeting the IROS 2027 conference.",
-            "image": "assets/projects/drone_corridor.jpg",
-            "imageWebp": "assets/projects/drone_corridor.webp",
-            "imageWebpSrcset": "assets/projects/drone_corridor.webp 960w",
+            "description": [
+                "For my Master’s thesis I train a neural network to fly our lab’s FPV quadrotor using only its camera. At every step the network receives a 128×72 RGB image and its own previous action. It has no IMU and no position estimate.",
+                "The drone learns in a simulated forest with trees, rocks and uneven ground, all made of gaussian splats. The forest is generated procedurally, so every flight has a different layout, and its colours, weather, haze and shadows change as well. The physics runs in Crazyflow, a quadrotor simulator written in JAX, in more than a hundred parallel worlds.",
+                "Because the simulator is differentiable, I can train with SHAC instead of estimating the gradient from samples, as standard reinforcement learning does. The gradient of the reward goes back through the physics over a short horizon, and a critic that sees the full state of the simulator covers what comes after it. This gradient is much less noisy than one estimated from samples. The renderer is differentiable too, and part of the thesis is finding out when the gradient through the pixels helps and how to keep it stable. The policy is a CNN followed by a GRU.",
+                "A policy trains in under 7 hours. The best one so far reaches the goal in 95% of the test flights in a normal forest and in 84% in a forest with twice as many trees, and I’m still improving several parts of the system. Experiments on the real drone come next, and we are aiming for IROS 2027."
+            ],
+            "image": "assets/projects/drone_forest_fpv.jpg",
+            "imageWebp": "assets/projects/drone_forest_fpv.webp",
+            "imageWebpSrcset": "assets/projects/drone_forest_fpv.webp 960w",
             "imageWidth": 960,
             "imageHeight": 540,
-            "imageAlt": "The drone’s camera view of a gaussian splat corridor, with columns ahead of the goal wall and an inset showing the 128×72 network input.",
+            "imageAlt": "The drone’s camera view of a simulated forest, with an inset showing the 128×72 image that the network receives.",
             "videos": [
                 {
-                    "src": "assets/projects/drone_flight.mp4",
-                    "poster": "assets/projects/drone_corridor.webp",
+                    "src": "assets/projects/drone_forest_fpv.mp4",
+                    "poster": "assets/projects/drone_forest_fpv.webp",
                     "width": 960,
                     "height": 540,
-                    "label": "The drone’s camera view across several flights, dodging four columns on the way to the goal wall while the colours and textures of the corridor change every episode. An inset shows the 128×72 network input."
+                    "label": "The drone’s camera view during two flights through the simulated forest, one after the other. An inset shows the 128×72 image that the network receives."
                 },
                 {
-                    "src": "assets/projects/drone_map.mp4",
-                    "poster": "assets/projects/drone_map.webp",
-                    "width": 1600,
-                    "height": 396,
-                    "label": "Map of the same flights seen from above, drawing the path of the drone between the four columns, with its time and speed."
+                    "src": "assets/projects/drone_forest_map.mp4",
+                    "poster": "assets/projects/drone_forest_map.webp",
+                    "width": 800,
+                    "height": 320,
+                    "label": "The same two flights seen from above, drawing the path of the drone between the trees and the rocks, with its time and speed."
                 }
             ],
-            "category": "Master’s thesis · Differentiable simulation",
-            "summary": "Training an FPV drone to avoid obstacles from camera pixels alone, backpropagating through differentiable physics and a gaussian splat renderer.",
+            "category": "Master’s thesis · Computer Vision · Reinforcement Learning",
+            "summary": "A drone that learns to fly through a forest using only its camera. The policy is trained by backpropagating through the simulator.",
             "imageId": "vision-only-drones",
             "metrics": [
-                { "value": "Dec 2026", "label": "real drone experiments" },
-                { "value": "IROS 2027", "label": "target conference" }
+                { "value": "95%", "label": "success in a simulated forest" },
+                { "value": "84%", "label": "in a forest twice as dense" },
+                { "value": "< 7 h", "label": "of training" }
             ]
         },
         {
             "title": "S2PRO2: Online Visual Topological Mapping with Spectral Segmentation and Probability of Proximity",
             "tech": "Python · PyTorch · Computer Vision · Spectral Graphs · Odometry Calibration · ROS 2",
-            "description": "S2PRO2 builds a map of places while the robot moves, using a single camera and the wheel odometry. The map is a graph: each node is a place, and the edges connect the places the robot has walked between. At every step the system has to answer two questions. Has the camera just entered a new place, and has the robot been here before? For the first one, a frozen DINOv3 model describes every frame, and a new node begins where the spectral connectivity of the recent frames drops. For the second one, the system computes the probability that an earlier node lies within 2 m of the robot. That probability comes from a model of the odometry, calibrated against reference trajectories, that removes the constant drift in the heading of each robot and keeps track of the error that remains. The images only change it when both nodes were seen from a similar direction. Nothing is trained for the task. On 62 test traversals that were never used during design, the system is right nine times out of ten when it closes a loop, and its small descriptor does as well as the AnyLoc backbones, which are about fifty times larger. The most interesting lesson is that the odometry model matters more than the descriptor: four of every five revisits happen in the opposite direction, where a forward camera simply cannot recognise the place. The paper has been submitted to Robotics and Autonomous Systems.",
+            "description": [
+                "S2PRO2 builds a map of places while the robot moves, using a single camera and the wheel odometry. The map is a graph: each node is a place, and the edges connect the places the robot has walked between.",
+                "At every step the system has to answer two questions. Has the camera just entered a new place, and has the robot been here before? For the first one, a frozen DINOv3 model describes every frame, and a new node begins where the spectral connectivity of the recent frames drops. For the second one, the system computes the probability that an earlier node lies within 2 m of the robot. That probability comes from a model of the odometry, calibrated against reference trajectories, that removes the constant drift in the heading of each robot and keeps track of the error that remains. The images only change it when both nodes were seen from a similar direction.",
+                "Nothing is trained for the task. On 62 test traversals that were never used during design, the system is right nine times out of ten when it closes a loop, and its small descriptor does as well as the AnyLoc backbones, which are about fifty times larger. The most interesting lesson is that the odometry model matters more than the descriptor: four of every five revisits happen in the opposite direction, where a forward camera simply cannot recognise the place.",
+                "The paper has been submitted to Robotics and Autonomous Systems, and the preprint will be on arXiv soon."
+            ],
             "link": "https://github.com/manuel-rodriguezvillegas/s2pro2",
             "image": "assets/projects/freiburg_a.png",
             "imageWebp": "assets/projects/freiburg_a.webp",
@@ -158,8 +169,8 @@ export const portfolioData: PortfolioData = {
                     "label": "S2PRO2 mapping a traversal of COLD Freiburg A at 18 times its real speed: the robot camera, the spectral connectivity that decides where each place begins, and the map growing as the loop closures are accepted."
                 }
             ],
-            "category": "Research paper · Visual mapping",
-            "summary": "A robot builds a map of places from its camera and wheel odometry, and recognises when it returns to a place it has already seen.",
+            "category": "Research paper · Computer Vision · Robotics",
+            "summary": "A robot builds a map of places from its camera and wheel odometry, and recognises when it returns to a place it has already seen. Submitted to Robotics and Autonomous Systems, and soon on arXiv.",
             "imageId": "s2pro2",
             "metrics": [
                 { "value": "0.90", "label": "precision closing loops on 62 unseen traversals" },
@@ -167,9 +178,35 @@ export const portfolioData: PortfolioData = {
             ]
         },
         {
+            "title": "Deep RL Car Agent",
+            "tech": "PPO · PyTorch · Gymnasium · Stable-Baselines3",
+            "description": [
+                "A team project in which we trained an agent to drive around 2D tracks from images alone. We wrote the simulator in Gymnasium, with continuous steering and throttle. The agent only sees 128×128 RGB frames, and since one frame does not show how fast the car is going, it receives the last three.",
+                "The policy is trained with PPO from Stable-Baselines3, with our own CNN to read the images and a reward that follows the progress along the track. Collisions are introduced little by little with a curriculum, and we searched the hyperparameters with Optuna. The agent trains on several tracks so that it does not memorise one.",
+                "Afterwards we computed saliency maps with SmoothGrad to check which parts of the image the policy looks at when it decides. The picture shows one of them on a curve."
+            ],
+            "link": "https://github.com/NatLey30/CarGameRL",
+            "image": "assets/projects/car_game_rl.png",
+            "imageWebp": "assets/projects/car_game_rl.webp",
+            "imageWebpSrcset": "assets/projects/car_game_rl_720.webp 720w, assets/projects/car_game_rl.webp 1178w",
+            "imageWidth": 1178,
+            "imageHeight": 1148,
+            "imageAlt": "Saliency map showing which pixels influence the driving policy on a curved track.",
+            "category": "Reinforcement Learning · Computer Vision",
+            "summary": "An agent that learns to drive around 2D tracks with PPO, seeing only the image of the track.",
+            "imageId": "deep-rl-car-agent",
+            "metrics": [
+                { "value": "Only pixels", "label": "as input, no sensors or telemetry" }
+            ]
+        },
+        {
             "title": "Geometric GNNs for Molecular Property Prediction",
             "tech": "PyTorch Geometric · GIN · EGNN · QM9",
-            "description": "I compared five graph neural network architectures on four QM9 properties, giving every model the same parameter budget and three random seeds. EGNN, which also sees the 3D coordinates of the atoms, reduced the average normalised test error by 49% over a baseline that only sees which atoms are bonded. Training it with noise kept its accuracy on clean data and made it much more robust when the coordinates are perturbed. An analysis of curvature that controls for the size of the molecule found only weak evidence of oversquashing.",
+            "description": [
+                "I compared five graph neural network architectures on four properties of the QM9 dataset. To keep the comparison fair, every model has the same parameter budget and is trained with three random seeds.",
+                "EGNN is equivariant to rotations and translations and uses the 3D coordinates of the atoms. Its average normalised test error was 49% lower than that of a baseline that only sees which atoms are bonded. Training it with noise on the coordinates kept its accuracy on clean data and made it much more robust when the coordinates are perturbed.",
+                "I also analysed the curvature of the molecular graphs to look for oversquashing. Once the size of the molecule is controlled for, the evidence for it was weak."
+            ],
             "link": "https://github.com/manuel-rodriguezvillegas/molecular_prediction",
             "image": "assets/projects/molecular_gnn.png",
             "imageWebp": "assets/projects/molecular_gnn.webp",
@@ -177,8 +214,8 @@ export const portfolioData: PortfolioData = {
             "imageWidth": 2847,
             "imageHeight": 1805,
             "imageAlt": "Molecular graph illustrating messages exchanged between atoms and functional groups.",
-            "category": "Geometric deep learning",
-            "summary": "Comparing five GNN architectures on QM9, where the equivariant models nearly halve the prediction error of a baseline that only uses the bonds.",
+            "category": "Graph Neural Networks · Geometric Deep Learning",
+            "summary": "Five graph neural networks compared on QM9. The model that uses the 3D geometry of the molecule makes about half the error of one that only sees the bonds.",
             "imageId": "molecular-gnn",
             "metrics": [
                 { "value": "−49%", "label": "test error against a baseline that only uses the bonds" }
@@ -190,16 +227,20 @@ export const portfolioData: PortfolioData = {
         },
         {
             "title": "Fine-Tuning an LLM on a Single GPU",
-            "tech": "Mistral 7B · QLoRA · PEFT · NF4 · Hugging Face",
-            "description": "Fine-tuned Mistral 7B for instruction following on a single 12 GB GPU, with QLoRA and NF4 quantization, training only 0.29% of its parameters. Most of the work was research: choosing the model, the datasets, the PEFT technique and the way to align it.",
+            "tech": "Mistral 7B · QLoRA · LoRA · AdaLoRA · IA³ · NF4 · Hugging Face",
+            "description": [
+                "We fine-tuned Mistral 7B to follow instructions on a single 12 GB GPU. The base model is quantized to 4 bits with NF4 and stays frozen, and only small LoRA adapters are trained. That is about 21 million parameters, 0.29% of the model.",
+                "Before training we compared LoRA, AdaLoRA and IA³ by the memory and the number of parameters that each one needs, and we chose the base model from the published results of several families.",
+                "The training data is about 65,000 instruction examples taken from Alpaca, No Robots and Dolly. The whole fine-tuning, with the model, the adapters and the optimizer, fits in the 12 GB of the card."
+            ],
             "image": "assets/projects/llm_finetuning.jpg",
             "imageWebp": "assets/projects/llm_finetuning.webp",
             "imageWebpSrcset": "assets/projects/llm_finetuning_720.webp 720w, assets/projects/llm_finetuning.webp 1920w",
             "imageWidth": 1920,
             "imageHeight": 1080,
             "imageAlt": "NVIDIA Jetson computing board and module on a dark background.",
-            "category": "Language models",
-            "summary": "Fine-tuning Mistral 7B on a single 12 GB GPU while training only 0.29% of its parameters.",
+            "category": "LLMs · Neural Network Optimization",
+            "summary": "Mistral 7B fine-tuned on a single 12 GB GPU, training only 0.29% of its parameters.",
             "imageId": "efficient-llm-finetuning",
             "metrics": [
                 { "value": "0.29%", "label": "of parameters trained, on one 12 GB GPU" }
@@ -212,7 +253,10 @@ export const portfolioData: PortfolioData = {
         {
             "title": "Automated Football Camera",
             "tech": "YOLOv8 · Optical Flow · PyTorch · ONNX",
-            "description": "A real time tracking system that follows the players and the ball and controls a football camera on its own. It combines YOLOv8 detection with optical flow and runs with ONNX. It also includes a prototype that comments on the match with open source LLMs and speech synthesis models. I developed it at Azzulei Technologies.",
+            "description": [
+                "I developed this system during my internship at Azzulei Technologies. It follows the players and the ball in real time and uses them to move a football camera on its own. It combines YOLOv8 detection with ByteTrack and optical flow, which keeps the tracking stable when players occlude each other and with a ball that is small and fast. The models run with ONNX.",
+                "The camera has to move smoothly, so the tracked positions are turned into stable camera movements and it does not jump after every detection. The project also includes a prototype that comments on the match with open source LLMs and speech synthesis models."
+            ],
             "link": "https://github.com/manuel-rodriguezvillegas/ai_camera",
             "image": "assets/projects/azzulei.png",
             "imageWebp": "assets/projects/azzulei.webp",
@@ -220,55 +264,39 @@ export const portfolioData: PortfolioData = {
             "imageWidth": 1200,
             "imageHeight": 665,
             "imageAlt": "Frame of a football broadcast with the players detected and tracked by the automated camera.",
-            "category": "Computer vision",
+            "category": "Computer Vision",
             "summary": "Tracking the players in real time so that the camera of a live football broadcast moves on its own.",
-            "imageId": "multi-object-tracking"
-        },
-        {
-            "title": "Deep RL Car Agent",
-            "tech": "PPO · PyTorch · Gymnasium · Stable-Baselines3",
-            "description": "Trained an agent to drive around 2D tracks using only RGB images. I built a Gymnasium simulator with continuous steering and throttle, trained a PPO policy across several tracks, and used saliency maps to see which parts of the road guided its decisions.",
-            "link": "https://github.com/NatLey30/CarGameRL",
-            "image": "assets/projects/car_game_rl.png",
-            "imageWebp": "assets/projects/car_game_rl.webp",
-            "imageWebpSrcset": "assets/projects/car_game_rl_720.webp 720w, assets/projects/car_game_rl.webp 1178w",
-            "imageWidth": 1178,
-            "imageHeight": 1148,
-            "imageAlt": "Saliency map showing which pixels influence the driving policy on a curved track.",
-            "category": "Reinforcement learning",
-            "summary": "A driving agent trained with PPO to navigate 2D tracks using only RGB images.",
-            "imageId": "deep-rl-car-agent"
+            "imageId": "multi-object-tracking",
+            "metrics": [
+                { "value": "Smooth control", "label": "of the camera from live tracking" }
+            ]
         }
     ],
     "skills": {
-        "AI & Machine Learning": [
-            "Deep Learning",
-            "Computer Vision",
-            "Natural Language Processing",
-            "Agentic AI",
-            "Probabilistic AI",
-            "Robotics",
-            "Deep Reinforcement Learning",
-            "Physics Informed NNs"
-        ],
-        "Tools & Frameworks": [
-            "Python",
+        "Software": [
+            "Python (Advanced)",
             "PyTorch",
-            "JAX",
             "ROS 2",
             "Git",
             "Docker",
+            "K8S",
             "Azure",
-            "n8n"
+            "JAX"
+        ],
+        "AI & ML": [
+            "Computer Vision",
+            "Robotics",
+            "Deep Reinforcement Learning",
+            "LLMs",
+            "Differentiable Simulation",
+            "Agentic AI"
         ],
         "Mathematics": [
             "Linear Algebra",
-            "Calculus & Analysis",
+            "Probabilistic AI",
             "Optimization",
-            "Dynamical Systems",
-            "Differential Equations",
             "Differential Geometry",
-            "Probability & Statistics"
+            "Statistics"
         ],
         "Languages": [
             "Spanish (Native)",

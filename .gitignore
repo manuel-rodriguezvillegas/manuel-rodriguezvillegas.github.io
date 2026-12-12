@@ -12,3 +12,7 @@ assets/CV/*.fls
 assets/CV/*.log
 assets/CV/*.out
 assets/CV/*.synctex.gz
+
+# Raw drone recordings; the site serves the encoded drone_forest_* clips
+assets/projects/fpv_*.mp4
+assets/projects/topdown_*.mp4
