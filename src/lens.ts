@@ -20,9 +20,9 @@ interface Plane {
     data: Float32Array;
 }
 
-const BLUR = [1, 2, 1, 2, 4, 2, 1, 2, 1].map(weight => weight / 16);
 const SOBEL_X = [-1, 0, 1, -2, 0, 2, -1, 0, 1];
 const SOBEL_Y = [-1, -2, -1, 0, 0, 0, 1, 2, 1];
+const SOBEL_DIAGONAL = [0, 1, 2, -1, 0, 1, -2, -1, 0];
 const LAPLACIAN = [0, -1, 0, -1, 4, -1, 0, -1, 0];
 
 interface Channel {
@@ -35,8 +35,8 @@ interface Channel {
 const CHANNELS: Channel[] = [
     { kernel: SOBEL_X, whiteLevel: 0.4 },
     { kernel: SOBEL_Y, whiteLevel: 0.4 },
+    { kernel: SOBEL_DIAGONAL, whiteLevel: 0.4 },
     { kernel: LAPLACIAN, whiteLevel: 0.3 },
-    { kernel: BLUR, whiteLevel: 1 },
 ];
 
 function convolveRelu(input: Plane, kernel: number[]): Plane {
