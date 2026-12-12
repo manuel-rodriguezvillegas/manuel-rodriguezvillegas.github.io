@@ -1009,9 +1009,10 @@ img[src$="imperial-square.png"] { border-radius: 3px; }
 .lens-sheet {
     position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 2px;
     border: 1px solid rgba(255, 248, 234, .85);
-    opacity: 0; transform: translateZ(-2px); filter: blur(var(--blur));
+    opacity: 0; transform: translateZ(-2px);
     transition: transform 320ms ease-in, opacity 260ms ease-in;
 }
+.lens-sheet:not(:first-child) { filter: blur(.8px) grayscale(.5) brightness(.6); }
 .is-raised .lens-sheet {
     opacity: 1;
     transform: translate3d(calc(var(--shift) * var(--step-x) * var(--side)), calc(var(--shift) * var(--step-y) * var(--side)), calc(var(--depth) * var(--side) * -1));

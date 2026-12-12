@@ -13,9 +13,6 @@ const SETTLE_MILLISECONDS = 420;
 const SHEET_STEP = 0.16;
 const FIRST_SHEET_DEPTH = 0.1;
 const SHEET_SPACING = 0.14;
-/** Blur of the first sheet and blur added by each deeper one, in CSS pixels. */
-const FIRST_SHEET_BLUR = 0.5;
-const SHEET_BLUR_STEP = 0.3;
 
 interface Plane {
     width: number;
@@ -115,7 +112,6 @@ function buildStack(): { stack: HTMLElement; sheets: CanvasRenderingContext2D[] 
         sheet.style.setProperty('--order', String(order));
         sheet.style.setProperty('--shift', String(order * SHEET_STEP));
         sheet.style.setProperty('--depth', String(FIRST_SHEET_DEPTH + order * SHEET_SPACING));
-        sheet.style.setProperty('--blur', `${FIRST_SHEET_BLUR + order * SHEET_BLUR_STEP}px`);
         stack.append(sheet);
         return sheet.getContext('2d')!;
     });
