@@ -8,6 +8,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
+\usepackage{microtype}
 \usepackage[empty]{fullpage}
 \usepackage{titlesec}
 \usepackage{marvosym}
@@ -34,7 +35,6 @@
 
 \urlstyle{same}
 \raggedbottom
-\raggedright
 \setlength{\tabcolsep}{0in}
 
 \titleformat{\section}{
@@ -50,25 +50,25 @@
 \newcommand{\resumeItem}[1]{\item\small{{#1 \vspace{-2pt}}}}
 \newcommand{\resumeSubheading}[4]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{-7pt}%
 }
 \newcommand{\resumeProjectHeading}[2]{
     \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
       \small#1 & #2 \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{-7pt}%
 }
 \newcommand{\resumeAward}[3]{
   \vspace{-2pt}\item
-    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \begin{tabular*}{\textwidth}[t]{l@{\extracolsep{\fill}}r}
       \textbf{#1} & #2 \\
       \multicolumn{2}{l}{\textit{\small#3}} \\
-    \end{tabular*}\vspace{-7pt}
+    \end{tabular*}\vspace{-7pt}%
 }
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0pt, label={}]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
 \newcommand{\resumeItemListStart}{\begin{itemize}}
 \newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
@@ -86,7 +86,7 @@
 
 %-----------PROFILE-----------
 \section{Profile}
-AI engineer focused on building neural networks that learn better and faster with maths: smoother gradients, suitable architectures, less noise during training and faster performance on a variety of domains. Some of my work involves drones that fly from camera pixels, robots that map where they are, molecular properties predictions, or LLMs fine-tuning.
+Maths and AI graduate focused on building neural networks that learn better and faster: smoother gradients, architectural symmetries, controlled variance and faster performance on a variety of domains. Some of my work involves drones that learn to fly from camera frames, robots that map where they are, molecular properties predictions, language models fine-tuning, or an AI assistant that helps engineers on their everyday work.
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -164,7 +164,7 @@ AI engineer focused on building neural networks that learn better and faster wit
 
 %-----------SKILLS-----------
 \section{Skills}
-\begin{itemize}[leftmargin=0.15in, label={}]
+\begin{itemize}[leftmargin=0pt, label={}]
   \small{\item{
   \textbf{Software}{: Python (advanced), PyTorch, ROS 2, Git, Docker, K8S, Azure, JAX} \\
   \textbf{AI \& ML}{: Computer Vision, Robotics, Deep Reinforcement Learning, LLMs, Differentiable Simulation, Agentic AI} \\
