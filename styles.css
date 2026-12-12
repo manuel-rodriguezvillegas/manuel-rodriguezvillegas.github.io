@@ -1012,7 +1012,7 @@ img[src$="imperial-square.png"] { border-radius: 3px; }
     opacity: 0; transform: translateZ(-2px);
     transition: transform 320ms ease-in, opacity 260ms ease-in;
 }
-.lens-sheet:not(:first-child) { filter: blur(.8px) grayscale(.5) brightness(.6); }
+.lens-sheet:not(:first-child) { filter: blur(.6px) grayscale(.85) contrast(.7) brightness(.75); }
 .is-raised .lens-sheet {
     opacity: 1;
     transform: translate3d(calc(var(--shift) * var(--step-x) * var(--side)), calc(var(--shift) * var(--step-y) * var(--side)), calc(var(--depth) * var(--side) * -1));
