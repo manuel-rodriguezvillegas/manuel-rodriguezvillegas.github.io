@@ -331,7 +331,7 @@ export const portfolioData: PortfolioData = {
         },
         {
             "title": "Academic Excellence Scholarship",
-            "year": "2021, 2023, 2024",
+            "year": "2021, 2023, 2024, 2025",
             "location": "Madrid, Spain",
             "description": "Awarded to university students with outstanding academic records in the Community of Madrid.",
             "icon": "assets/icons/awards/madrid.png",
