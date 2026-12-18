@@ -73,7 +73,7 @@ export const portfolioData: PortfolioData = {
         {
             "id": "msc-ai",
             "degree": "Master's Degree in Artificial Intelligence",
-            "institution": "Comillas Pontifical University, ETSI ICAI",
+            "institution": "Comillas - ICAI School of Engineering",
             "location": "Madrid, Spain",
             "date": "Sep 2025 – Dec 2026",
             "description": ["Class representative and member of the Academic Council. Coursework in generative models, probabilistic AI, MLOps, deep reinforcement learning, geometric deep learning and explainability. Won the 10th Smart Industry Hackathon."],
@@ -94,7 +94,7 @@ export const portfolioData: PortfolioData = {
         {
             "id": "bsc-math-ai",
             "degree": "Bachelor’s Degree in Mathematical Engineering and Artificial Intelligence",
-            "institution": "Comillas Pontifical University, ETSI ICAI",
+            "institution": "Comillas - ICAI School of Engineering",
             "location": "Madrid, Spain",
             "date": "2021 – 2025",
             "description": ["GPA: 8.75/10. Winner of UNIJES Social Tech Challenge for participating in the development of an autonomous wheelchair controlled with voice commands. Strong foundation in mathematics and artificial intelligence."],
