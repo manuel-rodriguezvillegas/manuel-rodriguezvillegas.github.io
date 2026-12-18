@@ -108,10 +108,10 @@ export const portfolioData: PortfolioData = {
             "title": "Vision-Only Drones with Differentiable Simulation",
             "tech": "JAX · Crazyflow · Gaussian Splatting · SHAC · Flax · CNN + GRU",
             "description": [
-                "For my Master’s thesis I train a neural network to fly our lab’s FPV quadrotor using only its camera. At every step the network receives a 128×72 RGB image and its own previous action. It has no IMU and no position estimate.",
-                "The drone learns in a simulated forest with trees, rocks and uneven ground, all made of gaussian splats. The forest is generated procedurally, so every flight has a different layout, and its colours, weather, haze and shadows change as well. The physics runs in Crazyflow, a quadrotor simulator written in JAX, in more than a hundred parallel worlds.",
-                "Because the simulator is differentiable, I can train with SHAC instead of estimating the gradient from samples, as standard reinforcement learning does. The gradient of the reward goes back through the physics over a short horizon, and a critic that sees the full state of the simulator covers what comes after it. This gradient is much less noisy than one estimated from samples. The renderer is differentiable too, and part of the thesis is finding out when the gradient through the pixels helps and how to keep it stable. The policy is a CNN followed by a GRU.",
-                "A policy trains in under 7 hours. The best one so far reaches the goal in 95% of the test flights in a normal forest and in 84% in a forest with twice as many trees, and I’m still improving several parts of the system. Experiments on the real drone come next, and we are aiming for IROS 2027."
+                "For my Master’s thesis I train a neural network to fly our lab’s FPV quadrotor using only its camera. At every step the network receives a 128×72 RGB image and its own previous action. It has no IMU, depth, or position estimation.",
+                "The drone learns in a simulated forest with trees, rocks and uneven ground, all made of gaussian splats for smoother gradients. Every flight has a different layout, and its colours, weather, haze and shadows change as well, improving generalization. The physics runs in Crazyflow, a quadrotor simulator written in JAX, in 128 parallel worlds.",
+                "Because the simulator is differentiable, I can train with SHAC instead of estimating the gradient from samples, as standard reinforcement learning does. The gradient of the reward goes back through the physics over a short horizon, and a privileged critic covers what comes after it. This gradient is much less noisy than one estimated from samples. The renderer is differentiable too, and part of the thesis is finding out when the gradient through the pixels helps and how to keep it stable. The policy is a CNN followed by a GRU.",
+                "A policy trains in under 5 hours. The best one so far reaches the goal in 95% of the test flights in a normal forest and in 84% in a forest with twice as many trees, and I’m still improving several parts of the system. Experiments on the real drone come next."
             ],
             "image": "assets/projects/drone_forest_fpv.jpg",
             "imageWebp": "assets/projects/drone_forest_fpv.webp",
@@ -136,7 +136,7 @@ export const portfolioData: PortfolioData = {
                 }
             ],
             "category": "Master’s thesis · Computer Vision · Reinforcement Learning",
-            "summary": "A drone that learns to fly through a forest using only its camera. The policy is trained by backpropagating through the simulator.",
+            "summary": "Training FPV drones to avoid obstacles using onyl its onboard RGB camera as input. The policy is trained with differentiable simulation, which uses the analytical gradient instead of noisy estimates (much more sample-efficient).",
             "imageId": "vision-only-drones",
             "metrics": [
                 { "value": "95%", "label": "success in a simulated forest" },
