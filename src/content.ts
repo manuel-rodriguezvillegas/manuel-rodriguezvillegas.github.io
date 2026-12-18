@@ -275,6 +275,7 @@ export const portfolioData: PortfolioData = {
     "skills": {
         "Software": [
             "Python (Advanced)",
+            "C++ (Basic)",
             "PyTorch",
             "ROS 2",
             "Git",

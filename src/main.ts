@@ -479,6 +479,7 @@ function renderSkills(): void {
 // and for technologies without a suitable local logo.
 const SKILL_ICONS = {
     "python":      "python",
+    "c++":         "cplusplus",
     "pytorch":     "pytorch",
     "jax":         "jax",
     "ros":         "ros",
