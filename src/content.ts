@@ -141,7 +141,7 @@ export const portfolioData: PortfolioData = {
             "metrics": [
                 { "value": "95%", "label": "success in a simulated forest" },
                 { "value": "84%", "label": "in a forest twice as dense" },
-                { "value": "< 7 h", "label": "of training" }
+                { "value": "< 5 h", "label": "of training" }
             ]
         },
         {
