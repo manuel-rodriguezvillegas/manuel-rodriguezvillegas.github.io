@@ -27,7 +27,7 @@ export const portfolioData: PortfolioData = {
     "experience": [
         {
             "id": "audi",
-            "title": "AI Engineering Intern",
+            "title": "AI Research Intern",
             "company": "Audi AG",
             "location": "Ingolstadt, Germany",
             "date": "Jul – Nov 2026",
