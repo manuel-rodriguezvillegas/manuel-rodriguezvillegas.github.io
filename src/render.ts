@@ -181,7 +181,7 @@ function projectCard(project: Project, index: number): string {
         : project.title;
     const imageHTML = `<img src="${project.image}" alt="${project.imageAlt || project.title}" width="${project.imageWidth}" height="${project.imageHeight}" loading="lazy" decoding="async">`;
     const pictureHTML = project.imageWebp
-        ? `<picture><source srcset="${project.imageWebpSrcset || project.imageWebp}" sizes="(max-width: 620px) calc(100vw - 2rem), 340px" type="image/webp">${imageHTML}</picture>`
+        ? `<picture><source srcset="${project.imageWebpSrcset || project.imageWebp}" sizes="(max-width: 620px) calc(100vw - 2rem), 480px" type="image/webp">${imageHTML}</picture>`
         : imageHTML;
     const { video } = project;
     // Muted, looping and inline so browsers allow autoplay.

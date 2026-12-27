@@ -895,7 +895,7 @@ img[src$="imperial-square.png"] { border-radius: 3px; }
 /* Projects share the same typography, warm colors and rules as the career sections. */
 .work-gallery { display: flex; flex-direction: column; }
 .work-card {
-    display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.65fr);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: start; gap: 2.5rem; padding-block: 1.75rem; border-top: 1px solid var(--rule);
     transition: opacity 300ms ease, transform 300ms ease;
 }
@@ -909,7 +909,7 @@ img[src$="imperial-square.png"] { border-radius: 3px; }
 }
 .work-image picture { display: flex; min-width: 0; max-width: 100%; }
 .work-image :is(img, video) {
-    display: block; width: auto; height: auto; max-width: 100%; max-height: 230px;
+    display: block; width: auto; height: auto; max-width: 100%; max-height: 340px;
     border: 1px solid var(--rule); border-radius: 3px;
     transition: transform 200ms ease;
 }
@@ -953,11 +953,11 @@ img[src$="imperial-square.png"] { border-radius: 3px; }
 
 @media (max-width: 960px) {
     .work-card { gap: 2rem; }
-    .work-image :is(img, video) { max-height: 210px; }
+    .work-image :is(img, video) { max-height: 280px; }
 }
 @media (max-width: 768px) {
 
-    .work-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 1.5rem; }
+    .work-card { gap: 1.5rem; }
     .work-title { font-size: 1.25rem; }
     .work-actions { gap: 1rem; }
 }
