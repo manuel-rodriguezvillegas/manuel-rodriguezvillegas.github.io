@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "build": "node scripts/build.mjs",
     "check": "tsc --noEmit",
-    "watch": "tsc --watch",
-    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+    "watch": "node --watch-path=src --watch-path=scripts --watch-path=index.html --watch-path=styles.css scripts/build.mjs",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1 --directory _site"
   },
   "devDependencies": {
     "typescript": "7.0.2"

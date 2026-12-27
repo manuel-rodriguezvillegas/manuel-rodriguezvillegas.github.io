@@ -31,6 +31,8 @@ export interface Education extends CareerEntry {
 
 export interface ProjectVideo {
     src: string;
+    /** Full-quality version, opened by the link around the clip. */
+    full?: string;
     poster: string;
     width: number;
     height: number;
@@ -52,9 +54,9 @@ export interface Project {
     imageAlt: string;
     imageWebp?: string;
     imageWebpSrcset?: string;
-    imageCredit?: { text: string; url: string };
-    /** Looping clips shown instead of the image, stacked and kept in sync with the first. */
-    videos?: ProjectVideo[];
+    imageCredit?: { text: string; url?: string };
+    /** Looping clip shown instead of the image. */
+    video?: ProjectVideo;
     metrics?: Metric[];
 }
 

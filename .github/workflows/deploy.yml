@@ -1,7 +1,7 @@
 name: Deploy portfolio
 
 # Builds the site from source on every push to main and publishes it to GitHub Pages.
-# The compiled JavaScript is never committed: dist/ only exists inside this job.
+# The generated site is never committed: dist/ and _site/ only exist inside this job.
 
 on:
   push:
@@ -30,15 +30,6 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
-
-      - name: Assemble the site
-        run: |
-          mkdir _site
-          cp index.html styles.css _site/
-          cp -R dist assets _site/
-          # Sources and attribution notes stay in the repository, not on the site
-          rm -f _site/assets/CV/*.tex
-          find _site -name SOURCES.md -delete
 
       # Every asset URL in index.html carries ?v=...; stamping it with the commit
       # makes browsers fetch the new files after each deploy instead of cached ones.

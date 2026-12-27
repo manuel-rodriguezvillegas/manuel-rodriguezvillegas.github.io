@@ -98,7 +98,7 @@
         <h1>Manuel Rodríguez Villegas</h1>
         <div class="hero-text">
             <p class="hero-description">I’m finishing my Master’s thesis on drones that learn to fly using only a camera. The policy is a neural network trained with differentiable simulation, so the gradient of the reward goes back through the physics of the drone.</p>
-            <p class="hero-description">What interests me most is how networks learn. I like to find mathematical properties that improve training, looking at the gradients of a simulator or the symmetries of the data, to get smoother gradients, better suited architectures and less noise during training, so that networks learn better and faster. So far I have worked on drones that fly from camera pixels, robots that map where they are, molecular property prediction and LLM fine-tuning.</p>
+            <p class="hero-description">What interests me most is how networks learn. I look for mathematical properties, like the gradients of a simulator or the symmetries of the data, that help them learn better and faster. So far I have worked on drones that fly from camera pixels, robots that map where they are, molecular property prediction and LLM fine-tuning.</p>
             <p class="hero-description">Outside of work, I enjoy football, running, novels and spending as much time outdoors as I can.</p>
         </div>
 
@@ -133,10 +133,8 @@
 
         <div class="hero-image">
             <div class="profile-pic">
-                <!-- 800px covers the 400px box at 2x. WebP for everything
-                     current, JPEG for the rest and for social crawlers. -->
                 <picture>
-                    <source srcset="assets/pictures/profile.webp" type="image/webp">
+                    <source srcset="assets/pictures/profile_480.webp 480w, assets/pictures/profile.webp 800w" sizes="(max-width: 768px) 240px, 492px" type="image/webp">
                     <img src="assets/pictures/profile.jpg" alt="Manuel Rodríguez Villegas"
                          width="800" height="800" fetchpriority="high" decoding="async">
                 </picture>
@@ -156,7 +154,7 @@
 
             <div class="timeline-scroll">
                 <div class="timeline" id="timeline-container">
-                    <!-- Timeline dynamically rendered from src/content.ts -->
+                    <!-- render:timeline -->
                 </div>
             </div>
         </div>
@@ -166,7 +164,7 @@
     <section id="projects" class="portfolio-section" aria-labelledby="projects-heading">
         <h2 class="section-title" id="projects-heading">Selected projects</h2>
         <div class="work-gallery" id="projects-container">
-            <!-- Project entries are rendered from src/content.ts. -->
+            <!-- render:projects -->
         </div>
     </section>
 
@@ -174,7 +172,7 @@
     <section id="experience" class="portfolio-section" aria-labelledby="experience-heading">
         <h2 class="section-title" id="experience-heading">Experience</h2>
         <div class="experience-grid" id="experience-container">
-            <!-- Experience cards will be dynamically loaded from src/content.ts -->
+            <!-- render:experience -->
         </div>
     </section>
 
@@ -182,7 +180,7 @@
     <section id="education" class="portfolio-section" aria-labelledby="education-heading">
         <h2 class="section-title" id="education-heading">Education</h2>
         <div class="education-grid" id="education-container">
-            <!-- Education cards will be dynamically loaded from src/content.ts -->
+            <!-- render:education -->
         </div>
     </section>
 
@@ -190,7 +188,7 @@
     <section id="skills" class="portfolio-section" aria-labelledby="skills-heading">
         <h2 class="section-title" id="skills-heading">Skills & Technologies</h2>
         <div class="skills-grid" id="skills-container">
-            <!-- Skills will be dynamically loaded from src/content.ts -->
+            <!-- render:skills -->
         </div>
     </section>
 
@@ -198,7 +196,7 @@
     <section id="awards" class="portfolio-section" aria-labelledby="awards-heading">
         <h2 class="section-title" id="awards-heading">Honors & Awards</h2>
         <div class="awards-grid" id="awards-container">
-            <!-- Awards will be dynamically loaded from src/content.ts -->
+            <!-- render:awards -->
         </div>
     </section>
 
@@ -217,9 +215,9 @@
     </footer>
 
     <!-- Every ?v= is stamped with the commit on deploy, so a new deploy never
-         mixes a fresh main.js with a cached content.js. Leave them as "dev". -->
+         mixes a fresh main.js with a cached lens.js. Leave them as "dev". -->
     <script type="importmap">
-    { "imports": { "./dist/content.js": "./dist/content.js?v=dev", "./dist/lens.js": "./dist/lens.js?v=dev" } }
+    { "imports": { "./dist/lens.js": "./dist/lens.js?v=dev" } }
     </script>
     <script type="module" src="dist/main.js?v=dev"></script>
 </body>

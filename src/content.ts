@@ -44,7 +44,7 @@ export const portfolioData: PortfolioData = {
             "company": "Azzulei Technologies",
             "location": "Madrid, Spain",
             "date": "Jun – Aug 2025",
-            "description": ["Built a real time tracking system with YOLO that follows the players and the ball and moves the camera on its own during live football broadcasts, so nobody has to operate it by hand. I also prototyped a generator of match commentary with open source LLMs and speech synthesis models."],
+            "description": ["Built a prototype with YOLO that tracks the players in real time and moves a football camera on its own, so that nobody has to operate it by hand. I also prototyped a generator of match commentary with open source LLMs and speech synthesis models."],
             "link": "https://azzulei.com/en/",
             "logo": "assets/icons/experience/azzulei.png"
         },
@@ -64,7 +64,7 @@ export const portfolioData: PortfolioData = {
             "company": "Endesa",
             "location": "Madrid, Spain",
             "date": "Jun – Aug 2023",
-            "description": ["Built regression and MLP models that estimate the daily cost of Iberian ancillary services with more than 90% accuracy, used to forecast the energy market at one of the largest utilities in Spain."],
+            "description": ["Built regression and MLP models that estimate the daily cost of Iberian ancillary services, used to forecast the energy market at one of the largest utilities in Spain."],
             "link": "https://www.endesa.com/en",
             "logo": "assets/icons/experience/endesa-square.png"
         }
@@ -115,19 +115,18 @@ export const portfolioData: PortfolioData = {
             ],
             "image": "assets/projects/drone_forest_flights.jpg",
             "imageWebp": "assets/projects/drone_forest_flights.webp",
-            "imageWebpSrcset": "assets/projects/drone_forest_flights.webp 1920w",
+            "imageWebpSrcset": "assets/projects/drone_forest_flights.webp 960w",
             "imageWidth": 1920,
             "imageHeight": 722,
             "imageAlt": "Six simulated forests with different trees, light and ground, each seen from the camera of the drone flying through it.",
-            "videos": [
-                {
-                    "src": "assets/projects/drone_forest_flights.mp4",
-                    "poster": "assets/projects/drone_forest_flights.webp",
-                    "width": 1920,
-                    "height": 722,
-                    "label": "The drone’s camera view while it flies between the trees, with six flights at a time. Every flight takes place in a different simulated forest."
-                }
-            ],
+            "video": {
+                "src": "assets/projects/drone_forest_flights_card.mp4",
+                "full": "assets/projects/drone_forest_flights.mp4",
+                "poster": "assets/projects/drone_forest_flights.webp",
+                "width": 1920,
+                "height": 722,
+                "label": "The drone’s camera view while it flies between the trees, with six flights at a time. Every flight takes place in a different simulated forest."
+            },
             "category": "Master’s thesis · Computer Vision · Reinforcement Learning",
             "summary": "Training FPV drones to avoid obstacles using only its onboard RGB camera as input. The policy is trained with differentiable simulation, which uses the analytical gradient instead of noisy estimates (much more sample-efficient).",
             "imageId": "vision-only-drones",
@@ -143,32 +142,51 @@ export const portfolioData: PortfolioData = {
             "description": [
                 "S2PRO2 builds a map of places while the robot moves, using a single camera and the wheel odometry. The map is a graph: each node is a place, and the edges connect the places the robot has walked between.",
                 "At every step the system has to answer two questions. Has the camera just entered a new place, and has the robot been here before? For the first one, a frozen DINOv3 model describes every frame, and a new node begins where the spectral connectivity of the recent frames drops. For the second one, the system computes the probability that an earlier node lies within 2 m of the robot. That probability comes from a model of the odometry, calibrated against reference trajectories, that removes the constant drift in the heading of each robot and keeps track of the error that remains. The images only change it when both nodes were seen from a similar direction.",
-                "Nothing is trained for the task. On 62 test traversals that were never used during design, the system is right nine times out of ten when it closes a loop, and its small descriptor does as well as the AnyLoc backbones, which are about fifty times larger. The most interesting lesson is that the odometry model matters more than the descriptor: four of every five revisits happen in the opposite direction, where a forward camera simply cannot recognise the place.",
+                "Nothing is trained for the task. On 62 test traversals that were never used during design, the system closes loops with a precision of 0.92, and its small descriptor does as well as the AnyLoc backbones, which are about fifty times larger. The most interesting lesson is that the odometry model matters more than the descriptor: four of every five revisits happen in the opposite direction, where a forward camera simply cannot recognise the place.",
                 "The paper has been submitted to Robotics and Autonomous Systems, and the preprint will be on arXiv soon."
             ],
-            "link": "https://github.com/manuel-rodriguezvillegas/s2pro2",
+            "link": "https://github.com/robotics-trail/s2pro2",
             "image": "assets/projects/freiburg_a.png",
             "imageWebp": "assets/projects/freiburg_a.webp",
             "imageWebpSrcset": "assets/projects/freiburg_a.webp 1280w",
             "imageWidth": 1280,
             "imageHeight": 720,
             "imageAlt": "S2PRO2 mapping the COLD Freiburg A laboratory: the robot camera, the spectral connectivity of the recent frames and the map of places with its loop closures.",
-            "videos": [
-                {
-                    "src": "assets/projects/freiburg_a.mp4",
-                    "poster": "assets/projects/freiburg_a.webp",
-                    "width": 1280,
-                    "height": 720,
-                    "label": "S2PRO2 mapping a traversal of COLD Freiburg A at 18 times its real speed: the robot camera, the spectral connectivity that decides where each place begins, and the map growing as the loop closures are accepted."
-                }
-            ],
+            "video": {
+                "src": "assets/projects/freiburg_a.mp4",
+                "poster": "assets/projects/freiburg_a.webp",
+                "width": 1280,
+                "height": 720,
+                "label": "S2PRO2 mapping a traversal of COLD Freiburg A at 18 times its real speed: the robot camera, the spectral connectivity that decides where each place begins, and the map growing as the loop closures are accepted."
+            },
             "category": "Research paper · Computer Vision · Robotics",
             "summary": "A robot builds a map of places from its camera and wheel odometry, and recognises when it returns to a place it has already seen. Submitted to Robotics and Autonomous Systems, and soon on arXiv.",
             "imageId": "s2pro2",
             "metrics": [
-                { "value": "0.90", "label": "precision closing loops on 62 unseen traversals" },
+                { "value": "0.92", "label": "precision closing loops on 62 unseen traversals" },
                 { "value": "50×", "label": "smaller descriptor than AnyLoc, just as accurate" }
             ]
+        },
+        {
+            "title": "Localization and Navigation of a Mobile Robot",
+            "tech": "ROS 2 · Python · Particle Filter · RRT* · Pure Pursuit · LiDAR · CoppeliaSim · TurtleBot3",
+            "description": [
+                "A team project in which we built the whole navigation system of a TurtleBot3 in ROS 2. The robot starts somewhere in a known map without knowing where, and it has to find out its position and drive to a goal.",
+                "First, a wall follower moves the robot around safely while it is still lost. Meanwhile, a particle filter compares what the LiDAR measures with what it would measure from thousands of possible positions, and keeps the ones that fit until they agree on a single place.",
+                "Once the robot knows where it is, RRT* plans a path to the goal that keeps a safe distance from the walls, and a pure pursuit controller follows it. Each part is a ROS 2 node, and we ran the system both in simulation, with CoppeliaSim, and on the real robot."
+            ],
+            "image": "assets/projects/turtlebot_navigation.png",
+            "imageWebp": "assets/projects/turtlebot_navigation.webp",
+            "imageWidth": 1200,
+            "imageHeight": 640,
+            "imageAlt": "Illustration in two panels. On the left, particles spread over a map and the robot, already localized, with its LiDAR rays. On the right, the tree of RRT* and the path that the robot follows to the goal.",
+            "category": "Robotics · Localization · Path Planning",
+            "summary": "A TurtleBot that finds its own position in a map with LiDAR, plans a path to the goal and follows it, in simulation and on the real robot.",
+            "imageId": "robot-navigation",
+            "metrics": [
+                { "value": "Sim to real", "label": "from CoppeliaSim to a physical TurtleBot" }
+            ],
+            "imageCredit": { "text": "Illustration of the method" }
         },
         {
             "title": "Deep RL Car Agent",
@@ -247,7 +265,7 @@ export const portfolioData: PortfolioData = {
             "title": "Automated Football Camera",
             "tech": "YOLOv8 · Optical Flow · PyTorch · ONNX",
             "description": [
-                "I developed this system during my internship at Azzulei Technologies. It follows the players and the ball in real time and uses them to move a football camera on its own. It combines YOLOv8 detection with ByteTrack and optical flow, which keeps the tracking stable when players occlude each other and with a ball that is small and fast. The models run with ONNX.",
+                "I developed this system during my internship at Azzulei Technologies. It is a prototype that follows the players in real time and uses their positions to move a football camera on its own. It combines YOLOv8 detection with ByteTrack and optical flow, which keeps the tracking stable when players occlude each other. The models run with ONNX.",
                 "The camera has to move smoothly, so the tracked positions are turned into stable camera movements and it does not jump after every detection. The project also includes a prototype that comments on the match with open source LLMs and speech synthesis models."
             ],
             "link": "https://github.com/manuel-rodriguezvillegas/ai_camera",
@@ -258,7 +276,7 @@ export const portfolioData: PortfolioData = {
             "imageHeight": 665,
             "imageAlt": "Frame of a football broadcast with the players detected and tracked by the automated camera.",
             "category": "Computer Vision",
-            "summary": "Tracking the players in real time so that the camera of a live football broadcast moves on its own.",
+            "summary": "A prototype that tracks the players in real time so that a football camera moves on its own.",
             "imageId": "multi-object-tracking",
             "metrics": [
                 { "value": "Smooth control", "label": "of the camera from live tracking" }
@@ -273,7 +291,6 @@ export const portfolioData: PortfolioData = {
             "ROS 2",
             "Git",
             "Docker",
-            "K8S",
             "Azure",
             "JAX"
         ],
@@ -282,8 +299,7 @@ export const portfolioData: PortfolioData = {
             "Robotics",
             "Deep Reinforcement Learning",
             "LLMs",
-            "Differentiable Simulation",
-            "Agentic AI"
+            "Differentiable Simulation"
         ],
         "Mathematics": [
             "Linear Algebra",

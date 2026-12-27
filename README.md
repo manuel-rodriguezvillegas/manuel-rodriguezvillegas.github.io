@@ -14,18 +14,19 @@ npm run serve
 ```
 
 Open http://127.0.0.1:8765. In another terminal, run `npm run watch` while editing.
-The website uses ES modules, so preview it through a server rather than opening
-`index.html` as a local file.
+The build writes the whole website to `_site/`, with the content already in the HTML.
 
 - `src/content.ts`: portfolio entries and interface labels.
 - `src/types.ts`: typed content models.
-- `src/main.ts`: rendering, navigation, timeline and interactions.
+- `src/render.ts`: turns the content into HTML during the build.
+- `src/main.ts`: navigation, timeline, videos and interactions in the browser.
+- `scripts/build.mjs`: compiles the TypeScript and assembles `_site/`.
 - `src/theme.ts`: applies the theme before the first paint.
 - `src/lens.ts`: the feature maps shown when hovering the portrait.
 - `styles.css` and `index.html`: presentation and static content.
 
-Run `npm run check` to check types without generating files. `dist/` holds the
-compiled JavaScript for the local preview and is not committed.
+Run `npm run check` to check types without generating files. `dist/` and `_site/` are
+generated and not committed.
 
 ## Deployment
 
