@@ -111,36 +111,29 @@ export const portfolioData: PortfolioData = {
                 "For my Master’s thesis I train a neural network to fly our lab’s FPV quadrotor using only its camera. At every step the network receives a 128×72 RGB image and its own previous action. It has no IMU, depth, or position estimation.",
                 "The drone learns in a simulated forest with trees, rocks and uneven ground, all made of gaussian splats for smoother gradients. Every flight has a different layout, and its colours, weather, haze and shadows change as well, improving generalization. The physics runs in Crazyflow, a quadrotor simulator written in JAX, in 128 parallel worlds.",
                 "Because the simulator is differentiable, I can train with SHAC instead of estimating the gradient from samples, as standard reinforcement learning does. The gradient of the reward goes back through the physics over a short horizon, and a privileged critic covers what comes after it. This gradient is much less noisy than one estimated from samples. The renderer is differentiable too, and part of the thesis is finding out when the gradient through the pixels helps and how to keep it stable. The policy is a CNN followed by a GRU.",
-                "A policy trains in under 5 hours. The best one so far reaches the goal in 95% of the test flights in a normal forest and in 84% in a forest with twice as many trees, and I’m still improving several parts of the system. Experiments on the real drone come next."
+                "A policy trains in under 5 hours. In simulation, the best one so far reaches the goal in more than 95% of the test flights in normal forests and in almost 90% in the most difficult ones. It has also flown on the real drone, avoiding columns indoors using only its camera. More indoor tests come next, followed by the first flights outdoors."
             ],
-            "image": "assets/projects/drone_forest_fpv.jpg",
-            "imageWebp": "assets/projects/drone_forest_fpv.webp",
-            "imageWebpSrcset": "assets/projects/drone_forest_fpv.webp 960w",
-            "imageWidth": 960,
-            "imageHeight": 540,
-            "imageAlt": "The drone’s camera view of a simulated forest, with an inset showing the 128×72 image that the network receives.",
+            "image": "assets/projects/drone_forest_flights.jpg",
+            "imageWebp": "assets/projects/drone_forest_flights.webp",
+            "imageWebpSrcset": "assets/projects/drone_forest_flights.webp 1920w",
+            "imageWidth": 1920,
+            "imageHeight": 722,
+            "imageAlt": "Six simulated forests with different trees, light and ground, each seen from the camera of the drone flying through it.",
             "videos": [
                 {
-                    "src": "assets/projects/drone_forest_fpv.mp4",
-                    "poster": "assets/projects/drone_forest_fpv.webp",
-                    "width": 960,
-                    "height": 540,
-                    "label": "The drone’s camera view during two flights through the simulated forest, one after the other. An inset shows the 128×72 image that the network receives."
-                },
-                {
-                    "src": "assets/projects/drone_forest_map.mp4",
-                    "poster": "assets/projects/drone_forest_map.webp",
-                    "width": 800,
-                    "height": 320,
-                    "label": "The same two flights seen from above, drawing the path of the drone between the trees and the rocks, with its time and speed."
+                    "src": "assets/projects/drone_forest_flights.mp4",
+                    "poster": "assets/projects/drone_forest_flights.webp",
+                    "width": 1920,
+                    "height": 722,
+                    "label": "The drone’s camera view while it flies between the trees, with six flights at a time. Every flight takes place in a different simulated forest."
                 }
             ],
             "category": "Master’s thesis · Computer Vision · Reinforcement Learning",
-            "summary": "Training FPV drones to avoid obstacles using onyl its onboard RGB camera as input. The policy is trained with differentiable simulation, which uses the analytical gradient instead of noisy estimates (much more sample-efficient).",
+            "summary": "Training FPV drones to avoid obstacles using only its onboard RGB camera as input. The policy is trained with differentiable simulation, which uses the analytical gradient instead of noisy estimates (much more sample-efficient).",
             "imageId": "vision-only-drones",
             "metrics": [
-                { "value": "95%", "label": "success in a simulated forest" },
-                { "value": "84%", "label": "in a forest twice as dense" },
+                { "value": "> 95%", "label": "success in simulated forests" },
+                { "value": "~ 90%", "label": "in the most difficult ones" },
                 { "value": "< 5 h", "label": "of training" }
             ]
         },

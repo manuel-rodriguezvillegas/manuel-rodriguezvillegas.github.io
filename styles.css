@@ -912,7 +912,7 @@ img[src$="imperial-square.png"] { border-radius: 3px; }
     transition: transform 200ms ease;
 }
 .work-image:hover :is(img, video) { transform: scale(1.025); }
-/* A video has no intrinsic width to shrink-wrap, so it fills the column at 16:9. */
+/* A video has no intrinsic width to shrink-wrap, so it fills the column. */
 .work-figure:has(video) { align-self: center; }
 .work-image:has(video) { display: flex; flex-direction: column; gap: .5rem; width: 100%; }
 .work-image:has(video) video { width: 100%; height: auto; max-height: none; border-radius: 3px; background: var(--bg-secondary); }
