@@ -204,10 +204,10 @@ export const portfolioData: PortfolioData = {
             "imageHeight": 1148,
             "imageAlt": "Saliency map showing which pixels influence the driving policy on a curved track.",
             "category": "Reinforcement Learning · Computer Vision",
-            "summary": "An agent that learns to drive around 2D tracks with PPO, seeing only the image of the track.",
+            "summary": "An agent that learns to drive around 2D tracks with PPO. Nobody tells it where it is, how fast it is going or where the track turns, so it has to work all of that out from the images.",
             "imageId": "deep-rl-car-agent",
             "metrics": [
-                { "value": "Only pixels", "label": "as input, no sensors or telemetry" }
+                { "value": "3 frames", "label": "are all it sees: no position, speed or map of the track" }
             ]
         },
         {
