@@ -23,6 +23,7 @@ The build writes the whole website to `_site/`, with the content already in the 
 - `scripts/build.mjs`: compiles the TypeScript and assembles `_site/`.
 - `src/theme.ts`: applies the theme before the first paint.
 - `src/lens.ts`: the feature maps shown when hovering the portrait.
+- `scripts/feature_maps.py`: computes those maps from a checkpoint of the drone policy.
 - `styles.css` and `index.html`: presentation and static content.
 
 Run `npm run check` to check types without generating files. `dist/` and `_site/` are
