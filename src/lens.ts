@@ -11,9 +11,6 @@ const SHEET_PIXELS = 192;
 const MAX_TILT_DEGREES = 5;
 /** Time the picture takes to ease into and out of its tilt when the pointer crosses its edge. */
 const SETTLE_MILLISECONDS = 420;
-/** Distances between the patch and the sheets, in patch sides. */
-const FIRST_SHEET_GAP = 0.15;
-const MAX_SHEET_STEP = 0.6;
 
 function buildLayer(): { layer: HTMLElement; sheets: CanvasRenderingContext2D[] } {
     const layer = document.createElement('div');
@@ -77,13 +74,8 @@ export function setupPortraitLens(frame: HTMLElement): void {
         layer.style.setProperty('--left', `${left * 100}%`);
         layer.style.setProperty('--top', `${top * 100}%`);
 
-        // The sheets go towards the wider side of the picture, as far apart as fits in it.
-        const towardsLeft = target.x > 0.5;
-        const room = (towardsLeft ? left : 1 - PATCH - left) / PATCH;
-        const step = Math.min(MAX_SHEET_STEP, (room - FIRST_SHEET_GAP - 1) / (MAP_SIDES.length - 1));
-        const direction = towardsLeft ? -1 : 1;
-        layer.style.setProperty('--first-x', String(direction * (1 + FIRST_SHEET_GAP)));
-        layer.style.setProperty('--step-x', String(direction * step));
+        // The cascade goes towards the middle of the picture, so it stays inside it.
+        layer.style.setProperty('--direction-x', target.x > 0.5 ? '-1' : '1');
         layer.style.setProperty('--direction-y', target.y > 0.5 ? '-1' : '1');
 
         let mapLeft = 0;
