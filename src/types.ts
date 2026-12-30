@@ -55,8 +55,8 @@ export interface Project {
     imageWebp?: string;
     imageWebpSrcset?: string;
     imageCredit?: { text: string; url?: string };
-    /** Looping clip shown instead of the image. */
-    video?: ProjectVideo;
+    /** Looping clips shown instead of the image, stacked in order. */
+    videos?: ProjectVideo[];
     metrics?: Metric[];
 }
 

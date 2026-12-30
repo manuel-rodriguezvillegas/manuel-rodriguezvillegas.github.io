@@ -1,5 +1,5 @@
 import { portfolioData, siteContent, timelineData } from './content.js';
-import type { Award, Education, Experience, Metric, Project, ResolvedTimelineEvent, TimelineDate, TimelineEvent } from './types.js';
+import type { Award, Education, Experience, Metric, Project, ProjectVideo, ResolvedTimelineEvent, TimelineDate, TimelineEvent } from './types.js';
 
 // The build runs these functions once and writes their HTML into index.html.
 
@@ -171,6 +171,15 @@ export function renderProjects(): string {
     return portfolioData.projects.map(projectCard).join('');
 }
 
+function mediaLink(href: string, label: string, mediaHTML: string): string {
+    return `<a class="work-image" href="${href}" target="_blank" rel="noopener" aria-label="${label}">${mediaHTML}<span class="work-image-expand" aria-hidden="true">↗</span></a>`;
+}
+
+// Muted, looping and inline so browsers allow autoplay.
+function videoHTML(video: ProjectVideo): string {
+    return `<video src="${video.src}" data-poster="${video.poster}" width="${video.width}" height="${video.height}" muted loop playsinline preload="none" aria-label="${video.label}"></video>`;
+}
+
 function projectCard(project: Project, index: number): string {
     const labels = siteContent.projects;
     const linkHTML = project.link
@@ -183,11 +192,9 @@ function projectCard(project: Project, index: number): string {
     const pictureHTML = project.imageWebp
         ? `<picture><source srcset="${project.imageWebpSrcset || project.imageWebp}" sizes="(max-width: 620px) calc(100vw - 2rem), 480px" type="image/webp">${imageHTML}</picture>`
         : imageHTML;
-    const { video } = project;
-    // Muted, looping and inline so browsers allow autoplay.
-    const mediaHTML = video
-        ? `<video src="${video.src}" data-poster="${video.poster}" width="${video.width}" height="${video.height}" muted loop playsinline preload="none" aria-label="${video.label}"></video>`
-        : pictureHTML;
+    const mediaHTML = project.videos
+        ? project.videos.map(video => mediaLink(video.full ?? video.src, `Open video: ${video.label}`, videoHTML(video))).join('')
+        : mediaLink(project.imageWebp ?? project.image, `Open image: ${project.title}`, pictureHTML);
     const creditHTML = project.imageCredit
         ? project.imageCredit.url
             ? `<a class="work-credit" href="${project.imageCredit.url}" target="_blank" rel="noopener nofollow">${project.imageCredit.text}</a>`
@@ -195,7 +202,7 @@ function projectCard(project: Project, index: number): string {
         : '';
     return `<article class="work-card reveal" id="${project.imageId}" aria-labelledby="${project.imageId}-title">
         <figure class="work-figure">
-            <a class="work-image" href="${video?.full ?? video?.src ?? project.imageWebp ?? project.image}" target="_blank" rel="noopener" aria-label="${video ? 'Open video' : 'Open image'}: ${project.title}">${mediaHTML}<span class="work-image-expand" aria-hidden="true">↗</span></a>
+            ${mediaHTML}
             ${creditHTML ? `<figcaption>${creditHTML}</figcaption>` : ''}
         </figure>
         <div class="work-content">

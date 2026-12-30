@@ -111,25 +111,31 @@ export const portfolioData: PortfolioData = {
                 "For my Master’s thesis I train a neural network to fly our lab’s FPV quadrotor using only its camera. At every step the network receives a 128×72 RGB image and its own previous action. It has no IMU, depth, or position estimation.",
                 "The drone learns in a simulated forest with trees, rocks and uneven ground, all made of gaussian splats for smoother gradients. Every flight has a different layout, and its colours, weather, haze and shadows change as well, improving generalization. The physics runs in Crazyflow, a quadrotor simulator written in JAX, in 128 parallel worlds.",
                 "Because the simulator is differentiable, I can train with SHAC instead of estimating the gradient from samples, as standard reinforcement learning does. The gradient of the reward goes back through the physics over a short horizon, and a privileged critic covers what comes after it. This gradient is much less noisy than one estimated from samples. The renderer is differentiable too, and part of the thesis is finding out when the gradient through the pixels helps and how to keep it stable. The policy is a CNN followed by a GRU.",
-                "A policy trains in under 5 hours. In simulation, the best one so far reaches the goal in more than 95% of the test flights in normal forests and in almost 90% in the most difficult ones. It has also flown on the real drone, avoiding columns indoors using only its camera. More indoor tests come next, followed by the first flights outdoors.",
+                "A policy trains in under 5 hours. In simulation, the best one so far reaches the goal in more than 95% of the test flights in normal forests and in almost 90% in the most difficult ones. It has also flown successfully on the real drone indoors, avoiding columns using only its camera. Soon it will fly in a real forest.",
                 "On a computer, you can see the policy’s encoder in action by hovering over my profile picture."
             ],
             "image": "assets/projects/drone_forest_flights.jpg",
             "imageWebp": "assets/projects/drone_forest_flights.webp",
-            "imageWebpSrcset": "assets/projects/drone_forest_flights.webp 960w",
-            "imageWidth": 1920,
-            "imageHeight": 722,
+            "imageWebpSrcset": "assets/projects/drone_forest_flights.webp 968w",
+            "imageWidth": 1936,
+            "imageHeight": 738,
             "imageAlt": "Six simulated forests with different trees, light and ground, each seen from the camera of the drone flying through it.",
-            "video": {
+            "videos": [{
                 "src": "assets/projects/drone_forest_flights_card.mp4",
                 "full": "assets/projects/drone_forest_flights.mp4",
                 "poster": "assets/projects/drone_forest_flights.webp",
-                "width": 1920,
-                "height": 722,
+                "width": 968,
+                "height": 370,
                 "label": "The drone’s camera view while it flies between the trees, with six flights at a time. Every flight takes place in a different simulated forest."
-            },
+            }, {
+                "src": "assets/projects/drone_real_flights.mp4",
+                "poster": "assets/projects/drone_real_flights.webp",
+                "width": 1128,
+                "height": 638,
+                "label": "Three flights of the real drone indoors, one after another, avoiding a cardboard column using only its camera."
+            }],
             "category": "Master’s thesis · Computer Vision · Reinforcement Learning",
-            "summary": "Training FPV drones to avoid obstacles using only its onboard RGB camera as input. The policy is trained with differentiable simulation, which uses the analytical gradient instead of noisy estimates (much more sample-efficient).",
+            "summary": "Training FPV drones to avoid obstacles using only its onboard RGB camera as input. The policy is trained with differentiable simulation, which uses the analytical gradient instead of noisy estimates (much more sample-efficient). It has already flown successfully indoors on the real drone, and will soon fly in a real forest.",
             "imageId": "vision-only-drones",
             "metrics": [
                 { "value": "> 95%", "label": "success in simulated forests" },
@@ -153,13 +159,13 @@ export const portfolioData: PortfolioData = {
             "imageWidth": 1280,
             "imageHeight": 720,
             "imageAlt": "S2PRO2 mapping the COLD Freiburg A laboratory: the robot camera, the spectral connectivity of the recent frames and the map of places with its loop closures.",
-            "video": {
+            "videos": [{
                 "src": "assets/projects/freiburg_a.mp4",
                 "poster": "assets/projects/freiburg_a.webp",
                 "width": 1280,
                 "height": 720,
                 "label": "S2PRO2 mapping a traversal of COLD Freiburg A at 18 times its real speed: the robot camera, the spectral connectivity that decides where each place begins, and the map growing as the loop closures are accepted."
-            },
+            }],
             "category": "Research paper · Computer Vision · Robotics",
             "summary": "A robot builds a map of places from its camera and wheel odometry, and recognises when it returns to a place it has already seen. Submitted to Robotics and Autonomous Systems, and soon on arXiv.",
             "imageId": "s2pro2",
